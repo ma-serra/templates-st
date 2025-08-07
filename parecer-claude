@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parecer Jurídico</title>
+    <style>
+        @page {
+            margin: 3cm 2.5cm;
+            size: A4;
+            @top-center {
+                content: "PARECER JURÍDICO";
+                font-size: 10pt;
+                color: #666;
+            }
+            @bottom-right {
+                content: "Página " counter(page);
+                font-size: 10pt;
+                color: #666;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 12pt;
+            line-height: 1.8;
+            color: #000;
+            background: #fff;
+            text-align: justify;
+        }
+
+        .documento {
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 0;
+            background: white;
+        }
+
+        .cabecalho {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid #000;
+        }
+
+        .logo-espaco {
+            height: 80px;
+            border: 1px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            margin-bottom: 1rem;
+            font-size: 10pt;
+        }
+
+        .cabecalho h1 {
+            font-size: 18pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        .cabecalho .subtitulo {
+            font-size: 14pt;
+            font-weight: normal;
+            color: #444;
+        }
+
+        .identificacao {
+            background-color: #f8f8f8;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .identificacao h2 {
+            font-size: 14pt;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .identificacao-item {
+            display: flex;
+            margin-bottom: 0.8rem;
+        }
+
+        .identificacao-label {
+            font-weight: bold;
+            width: 150px;
+            flex-shrink: 0;
+        }
+
+        .secao {
+            margin-bottom: 2.5rem;
+        }
+
+        .secao-titulo {
+            font-size: 14pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #333;
+            color: #000;
+        }
+
+        .subsecao-titulo {
+            font-size: 13pt;
+            font-weight: bold;
+            margin: 2rem 0 1rem 0;
+            color: #222;
+        }
+
+        .paragrafo {
+            margin-bottom: 1.5rem;
+            text-indent: 1.5cm;
+            line-height: 1.8;
+        }
+
+        .citacao {
+            font-style: italic;
+            margin: 1.5rem 3rem;
+            padding: 1rem;
+            background-color: #f9f9f9;
+            border-left: 4px solid #333;
+            line-height: 1.6;
+        }
+
+        .citacao-autor {
+            text-align: right;
+            font-size: 10pt;
+            margin-top: 0.5rem;
+            font-style: normal;
+        }
+
+        .artigo {
+            margin: 1rem 0;
+            padding-left: 2rem;
+            font-size: 11pt;
+        }
+
+        .artigo-numero {
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        .campo-editavel {
+            background-color: #fffacd;
+            border: 1px dashed #ddd;
+            padding: 2px 4px;
+            min-width: 150px;
+            display: inline-block;
+            border-radius: 2px;
+        }
+
+        .campo-editavel:focus {
+            outline: 2px solid #4a90e2;
+            background-color: #fff;
+        }
+
+        .destaque {
+            font-weight: bold;
+        }
+
+        .conclusao {
+            background-color: #f0f8ff;
+            padding: 1.5rem;
+            border: 1px solid #b0d4f1;
+            border-radius: 5px;
+            margin: 2rem 0;
+        }
+
+        .conclusao h3 {
+            color: #2c5aa0;
+            margin-bottom: 1rem;
+            text-align: center;
+            font-size: 14pt;
+        }
+
+        .assinatura {
+            margin-top: 4rem;
+            text-align: center;
+            page-break-inside: avoid;
+        }
+
+        .assinatura-linha {
+            border-top: 1px solid #000;
+            width: 400px;
+            margin: 3rem auto 0.5rem auto;
+        }
+
+        .dados-advogado {
+            font-size: 11pt;
+            color: #333;
+            margin-top: 0.5rem;
+        }
+
+        .instrucoes {
+            background-color: #f0f8ff;
+            border: 1px solid #b0d4f1;
+            padding: 1rem;
+            margin-bottom: 2rem;
+            border-radius: 4px;
+        }
+
+        .instrucoes h3 {
+            color: #2c5aa0;
+            margin-bottom: 0.5rem;
+        }
+
+        .numeracao {
+            font-weight: bold;
+            margin-right: 0.8rem;
+        }
+
+        .data-local {
+            text-align: right;
+            margin: 2rem 0;
+            font-size: 12pt;
+        }
+
+        ol, ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            text-align: justify;
+            line-height: 1.6;
+        }
+
+        .bibliografia {
+            margin-top: 3rem;
+            padding-top: 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .bibliografia h3 {
+            font-size: 13pt;
+            margin-bottom: 1rem;
+        }
+
+        .ref-bibliografica {
+            margin-bottom: 1rem;
+            padding-left: 1rem;
+            text-indent: -1rem;
+            font-size: 11pt;
+        }
+
+        @media print {
+            .no-print { display: none; }
+            body { -webkit-print-color-adjust: exact; }
+        }
+
+        @media screen {
+            .no-screen { display: none; }
+        }
+
+        .rodape {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #ccc;
+            font-size: 10pt;
+            text-align: center;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="documento">
+        <div class="instrucoes no-print">
+            <h3>📋 Instruções do Parecer Jurídico</h3>
+            <ul>
+                <li>Preencha todos os campos destacados em amarelo</li>
+                <li>Para imprimir: Ctrl+P → "Salvar como PDF"</li>
+                <li>Use linguagem técnica adequada ao destinatário</li>
+            </ul>
+            <div style="margin-top: 1rem; text-align: center;">
+                <button onclick="window.print()" style="padding: 8px 16px; margin: 4px; background: #4a90e2; color: white; border: none; border-radius: 4px; cursor: pointer;">📄 Gerar PDF</button>
+                <button onclick="limparFormulario()" style="padding: 8px 16px; margin: 4px; background: #dc3545; color: white; border: none; border-radius: 4px; cursor: pointer;">🗑️ Limpar</button>
+            </div>
+        </div>
+
+        <div class="cabecalho">
+            <div class="logo-espaco no-print">[ESPAÇO PARA LOGO DO ESCRITÓRIO]</div>
+            <h1>Parecer Jurídico</h1>
+            <div class="subtitulo">
+                Ref.: <span class="campo-editavel" contenteditable="true">[Assunto/Referência do Parecer]</span>
+            </div>
+        </div>
+
+        <div class="identificacao">
+            <h2>IDENTIFICAÇÃO</h2>
+            <div class="identificacao-item">
+                <div class="identificacao-label">Consulente:</div>
+                <div><span class="campo-editavel" contenteditable="true">[Nome do Cliente/Consulente]</span></div>
+            </div>
+            <div class="identificacao-item">
+                <div class="identificacao-label">Assunto:</div>
+                <div><span class="campo-editavel" contenteditable="true">[Assunto específico da consulta]</span></div>
+            </div>
+            <div class="identificacao-item">
+                <div class="identificacao-label">Área do Direito:</div>
+                <div><span class="campo-editavel" contenteditable="true">[Civil/Trabalhista/Empresarial/Tributário/etc.]</span></div>
+            </div>
+            <div class="identificacao-item">
+                <div class="identificacao-label">Data:</div>
+                <div><span class="campo-editavel" contenteditable="true">[Data do Parecer]</span></div>
+            </div>
+            <div class="identificacao-item">
+                <div class="identificacao-label">Parecer nº:</div>
+                <div><span class="campo-editavel" contenteditable="true">[Número de Controle]</span></div>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="secao-titulo">I. Consulta</div>
+            <div class="paragrafo">
+                <span class="campo-editavel" contenteditable="true">[Descrever claramente qual foi a consulta formulada pelo cliente, incluindo todas as circunstâncias relevantes e específicas do caso que motivaram a consulta jurídica.]</span>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="secao-titulo">II. Relatório dos Fatos</div>
+            <div class="paragrafo">
+                <span class="numeracao">1.</span><span class="campo-editavel" contenteditable="true">[Narrar os fatos de forma cronológica e objetiva, incluindo todas as circunstâncias relevantes para a análise jurídica.]</span>
+            </div>
+            <div class="paragrafo">
+                <span class="numeracao">2.</span><span class="campo-editavel" contenteditable="true">[Continuar a narrativa dos fatos, mantendo ordem lógica e clareza.]</span>
+            </div>
+            <div class="paragrafo">
+                <span class="numeracao">3.</span><span class="campo-editavel" contenteditable="true">[Adicionar mais parágrafos conforme necessário para completar o relato factual.]</span>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="secao-titulo">III. Fundamentação Jurídica</div>
+            
+            <div class="subsecao-titulo">3.1. Legislação Aplicável</div>
+            <div class="paragrafo">
+                <span class="campo-editavel" contenteditable="true">[Identificar e analisar a legislação pertinente ao caso, incluindo Constituição Federal, leis ordinárias, decretos e outros atos normativos relevantes.]</span>
+            </div>
+
+            <div class="artigo">
+                <div class="citacao">
+                    <span class="artigo-numero">Art. <span class="campo-editavel" contenteditable="true">[número]</span>.</span> <span class="campo-editavel" contenteditable="true">[Texto do artigo da lei aplicável]</span>
+                </div>
+            </div>
+
+            <div class="subsecao-titulo">3.2. Jurisprudência</div>
+            <div class="paragrafo">
+                Os tribunais superiores já se manifestaram sobre a questão em análise, conforme se verifica:
+            </div>
+
+            <div class="citacao">
+                <span class="campo-editavel" contenteditable="true">[Transcrever ementa ou trecho relevante de acórdão]</span>
+                <div class="citacao-autor">
+                    (<span class="campo-editavel" contenteditable="true">[Tribunal, Turma, Relator, Data]</span>)
+                </div>
+            </div>
+
+            <div class="subsecao-titulo">3.3. Doutrina</div>
+            <div class="paragrafo">
+                Sobre o tema, leciona <span class="campo-editavel" contenteditable="true">[nome do doutrinador]</span>:
+            </div>
+
+            <div class="citacao">
+                <span class="campo-editavel" contenteditable="true">[Citação doutrinária relevante]</span>
+                <div class="citacao-autor">
+                    (<span class="campo-editavel" contenteditable="true">[Autor, Obra, Editora, Ano, Página]</span>)
+                </div>
+            </div>
+
+            <div class="subsecao-titulo">3.4. Análise do Caso Concreto</div>
+            <div class="paragrafo">
+                <span class="campo-editavel" contenteditable="true">[Aplicar a legislação, jurisprudência e doutrina aos fatos específicos do caso, demonstrando como se resolve a questão jurídica apresentada.]</span>
+            </div>
+        </div>
+
+        <div class="secao">
+            <div class="secao-titulo">IV. Riscos e Considerações</div>
+            <div class="paragrafo">
+                <span class="numeracao">a)</span><span class="destaque">Riscos processuais:</span> <span class="campo-editavel" contenteditable="true">[Avaliar os riscos de eventual demanda judicial]</span>
+            </div>
+            <div class="paragrafo">
+                <span class="numeracao">b)</span><span class="destaque">Aspectos econômicos:</span> <span class="campo-editavel" contenteditable="true">[Analisar custos x benefícios da estratégia sugerida]</span>
+            </div>
+            <div class="paragrafo">
+                <span class="numeracao">c)</span><span class="destaque">Prazos relevantes:</span> <span class="campo-editavel" contenteditable="true">[Identificar prazos prescricionais, decadenciais ou procedimentais]</span>
+            </div>
+        </div>
+
+        <div class="conclusao">
+            <h3>CONCLUSÃO</h3>
+            <div class="paragrafo" style="text-indent: 0;">
+                <span class="campo-editavel" contenteditable="true">[Apresentar conclusão clara e objetiva, respondendo diretamente à consulta formulada e oferecendo recomendações práticas para o cliente.]</span>
+            </div>
+            
+            <div class="paragrafo" style="text-indent: 0;">
+                <span class="destaque">Recomendações:</span>
+            </div>
+            <ol>
+                <li><span class="campo-editavel" contenteditable="true">[Primeira recomendação específica]</span></li>
+                <li><span class="campo-editavel" contenteditable="true">[Segunda recomendação específica]</span></li>
+                <li><span class="campo-editavel" contenteditable="true">[Terceira recomendação específica]</span></li>
+            </ol>
+        </div>
+
+        <div class="data-local">
+            <span class="campo-editavel" contenteditable="true">[Cidade]</span>, <span class="campo-editavel" contenteditable="true">[dia]</span> de <span class="campo-editavel" contenteditable="true">[mês]</span> de <span class="campo-editavel" contenteditable="true">2024</span>.
+        </div>
+
+        <div class="assinatura">
+            <div class="assinatura-linha"></div>
+            <div><strong><span class="campo-editavel" contenteditable="true">[Nome do Advogado Responsável]</span></strong></div>
+            <div class="dados-advogado">
+                Advogado - OAB/<span class="campo-editavel" contenteditable="true">[UF] nº [número]</span><br>
+                <span class="campo-editavel" contenteditable="true">[Especialização/Título Acadêmico]</span><br>
+                <span class="campo-editavel" contenteditable="true">[email@escritorio.com]</span> | <span class="campo-editavel" contenteditable="true">[telefone]</span>
+            </div>
+        </div>
+
+        <div class="bibliografia">
+            <h3>REFERÊNCIAS BIBLIOGRÁFICAS</h3>
+            <div class="ref-bibliografica">
+                <span class="campo-editavel" contenteditable="true">[AUTOR, Nome. Título da obra. Editora, Ano.]</span>
+            </div>
+            <div class="ref-bibliografica">
+                <span class="campo-editavel" contenteditable="true">[Adicionar outras referências utilizadas]</span>
+            </div>
+        </div>
+
+        <div class="rodape no-screen">
+            <p>Este parecer foi elaborado com base na legislação vigente à época de sua emissão e nas informações fornecidas pelo consulente.</p>
+        </div>
+    </div>
+
+    <script>
+        // Auto-salvar campos
+        document.addEventListener('input', function(e) {
+            if (e.target.classList.contains('campo-editavel')) {
+                const key = 'parecer_' + Array.from(document.querySelectorAll('.campo-editavel')).indexOf(e.target);
+                localStorage.setItem(key, e.target.textContent);
+            }
+        });
+
+        // Restaurar campos salvos
+        document.addEventListener('DOMContentLoaded', function() {
+            const campos = document.querySelectorAll('.campo-editavel');
+            campos.forEach((campo, index) => {
+                const saved = localStorage.getItem('parecer_' + index);
+                if (saved && saved.trim() && !saved.startsWith('[')) {
+                    campo.textContent = saved;
+                }
+                // Salvar placeholder original
+                campo.setAttribute('data-original', campo.textContent);
+            });
+        });
+
+        function limparFormulario() {
+            if (confirm('Tem certeza que deseja limpar todos os campos preenchidos?')) {
+                const campos = document.querySelectorAll('.campo-editavel');
+                campos.forEach((campo, index) => {
+                    localStorage.removeItem('parecer_' + index);
+                    // Restaurar placeholder original
+                    const originalContent = campo.getAttribute('data-original');
+                    campo.textContent = originalContent;
+                });
+                alert('Formulário limpo com sucesso!');
+            }
+        }
+
+        // Contador de palavras (útil para pareceres)
+        function contarPalavras() {
+            const texto = document.body.textContent;
+            const palavras = texto.split(/\s+/).length;
+            console.log(`Total de palavras: ${palavras}`);
+            return palavras;
+        }
+
+        // Funcionalidade para adicionar seções dinamicamente
+        function adicionarSecao(titulo) {
+            const novaSecao = document.createElement('div');
+            novaSecao.className = 'secao';
+            novaSecao.innerHTML = `
+                <div class="secao-titulo">${titulo}</div>
+                <div class="paragrafo">
+                    <span class="campo-editavel" contenteditable="true">[Conteúdo da nova seção]</span>
+                </div>
+            `;
+            
+            // Inserir antes da conclusão
+            const conclusao = document.querySelector('.conclusao');
+            conclusao.parentNode.insertBefore(novaSecao, conclusao);
+        }
+
+        // Validação básica antes de gerar PDF
+        function validarAntesPDF() {
+            const camposObrigatorios = ['[Nome do Cliente/Consulente]', '[Assunto específico da consulta]'];
+            let camposVazios = [];
+            
+            document.querySelectorAll('.campo-editavel').forEach(campo => {
+                if (camposObrigatorios.includes(campo.textContent.trim())) {
+                    camposVazios.push(campo.textContent.trim());
+                }
+            });
+            
+            if (camposVazios.length > 0) {
+                alert('Preencha os campos obrigatórios antes de gerar o PDF: ' + camposVazios.join(', '));
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
